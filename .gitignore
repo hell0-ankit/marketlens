@@ -1,0 +1,28 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[codz]
+*$py.class
+
+*.py.cover
+# Docker
+.dockerfile
+
+
+# Ignore the media folder, which is used for user-uploaded files
+media/
+
+# Django stuff:
+*.log
+
+
+celerybeat-schedule
+celerybeat.pid
+
+
+# Environments
+.env
+
+.venv
+env/
+venv/
+

@@ -8,12 +8,17 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
 ]
 
-# Local Database (SQLite)
+# Local Database
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.environ.get('DB_NAME', 'market_lens'),
+        'USER': os.environ.get('DB_USER', 'postgres'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', '202020'),
+        'HOST': os.environ.get('DB_HOST', 'localhost'),
+        # 'HOST': os.environ.get('DB_HOST', 'db'),
+        'PORT': os.environ.get('DB_PORT', '5432'),
     }
 }
 
