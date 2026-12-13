@@ -1,9 +1,13 @@
 from .base import *
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 DEBUG = True
 
 ALLOWED_HOSTS = [
-    "10.71.222.149", #ip
+    "", #ip
     "localhost",
     "127.0.0.1",
 ]
@@ -13,12 +17,11 @@ ALLOWED_HOSTS = [
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.environ.get('DB_NAME', 'market_lens'),
-        'USER': os.environ.get('DB_USER', 'postgres'),
-        'PASSWORD': os.environ.get('DB_PASSWORD', '202020'),
-        'HOST': os.environ.get('DB_HOST', 'localhost'),
-        # 'HOST': os.environ.get('DB_HOST', 'db'),
-        'PORT': os.environ.get('DB_PORT', '5432'),
+        'NAME': os.environ.get('DB_NAME'),
+        'USER': os.environ.get('DB_USER'),
+        'PASSWORD': os.environ.get('DB_PASSWORD'),
+        'HOST': os.environ.get('DB_HOST'),
+        'PORT': os.environ.get('DB_PORT'),
     }
 }
 
